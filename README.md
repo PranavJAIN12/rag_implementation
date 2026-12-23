@@ -96,6 +96,26 @@ RAG/
 3. **Reranking** - Ranks retrieved chunks by relevance
 4. **Generation** - Uses LLM to answer based on context
 
+## 📊 Evaluation
+
+A lightweight, zero-extra-dependency evaluation harness lives in `eval/`:
+
+- `eval/test_cases.jsonl` — 8 test cases grounded in `knowledge_base/data/` (6 factual/multi-fact + 2 out-of-scope abstention checks)
+- `eval/evaluate_rag.py` — measures **Retrieval Hit@K**, **MRR**, **keyword fact recall**, **abstention rate**, and per-query latency against your local Ollama + ChromaDB setup
+
+```bash
+# Validate dataset without running Ollama or ChromaDB
+python eval/evaluate_rag.py --dry-run
+
+# Evaluate retrieval only (requires ingested ChromaDB + Ollama embeddings)
+python eval/evaluate_rag.py --retrieval-only
+
+# Full end-to-end evaluation + save JSON report
+python eval/evaluate_rag.py --output eval/latest_report.json
+```
+
+*(Scores depend on your local Ollama model and ingested vector database, so no pre-recorded metrics are checked in.)*
+
 ## 🛠 Configuration
 
 Edit `pro_implementation/answer.py`:
