@@ -21,8 +21,8 @@ A modern RAG chatbot built with **Ollama**, **ChromaDB**, and **Gradio** for int
 
 1. **Clone the repository**
    ```bash
-   git clone <repo-url>
-   cd RAG
+   git clone https://github.com/PranavJAIN12/rag_implementation.git
+   cd rag_implementation
    ```
 
 2. **Create virtual environment**
